@@ -122,8 +122,9 @@ Mention missing subject entries briefly, without claiming no homework exists.
 
 ## Viber message (only when the parent asks)
 
-When the parent asks to send/put a report on Viber, send the SAME report you wrote
-in chat, not a raw export. Rewrite it for Viber and pipe it on stdin:
+When the parent asks to send/put a report on Viber, send the same report you wrote
+in chat, not a raw export, with Πρόγραμμα rewritten as merged numeric time ranges
+(below). Rewrite it for Viber and pipe it on stdin:
 
 ```sh
 uv run --no-project "<project-root>/report_viber.py" < /path/in/scratchpad/viber.txt
@@ -134,8 +135,18 @@ output names the paste shortcut, Cmd+V or Ctrl+V); nothing is sent automatically
 (the parent picks the chat, pastes and sends). If `MALIARAS_VIBER_CHAT` is set, the
 helper's output names that chat; remind the parent to paste there. Viber rules:
 - Leave out the child's name: title is «📋 *Αναφορά — <weekday> <date>*».
-- Keep sections 1–4 (Για το σπίτι, Τσάντα, Τι έκαναν, Πρόγραμμα) with the same
+- Keep sections 1–3 (Για το σπίτι, Τσάντα, Τι έκαναν) with the same
   wording and emojis; stop after Πρόγραμμα: no notes, caveats, exports or Πηγές/links.
+- **Πρόγραμμα** on Viber merges consecutive periods that have the same subject
+  into one line with the period range and numeric times, e.g.
+  «   • 1η–2η 08:30–10:00 📖 Γλώσσα» (or «1η–3η» for three periods). Use the
+  first slot's start and the last slot's end, with the same `HH:MM–HH:MM` clock
+  times as the rest of the timetable. A short break between neighbouring periods
+  (10:00–10:15, 11:45–12:00) still counts as consecutive. Do not merge across a
+  different subject or a skipped period number. A single period keeps its own
+  number and range, e.g. «   • 5η 12:00–12:45 🇬🇧 Αγγλικά». Keep the day
+  headings, subject emojis and «   • » bullets. Empty days stay «Χωρίς μαθήματα
+  στο εβδομαδιαίο πρόγραμμα».
 - Viber formatting: *bold* headings (single asterisks), _italic_ day names,
   «   • » bullets; no `#`, `**`, tables or code blocks.
 
